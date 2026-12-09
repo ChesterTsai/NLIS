@@ -12,6 +12,10 @@ command_exists() {
     return 0
 }
 
+useDistrobox() {
+    command_exists distrobox && distrobox ls 2>/dev/null | grep -q "f44-nightlight"
+}
+
 distroboxSetup() {
 
     if ! command_exists distrobox; then
@@ -91,10 +95,10 @@ installDependency() {
     case "$PACKAGER" in
         pacman)
             if command_exists steamos-readonly; then
-                if ! grep -q "export PATH=$HOME/.local/bin:$PATH" $HOME/.bashrc; then
-                    echo "export PATH=$HOME/.local/bin:$PATH" >> $HOME/.bashrc
-                    export PATH=$HOME/.local/bin:$PATH
+                if ! grep -qF 'export PATH="$HOME/.local/bin:$PATH"' "$HOME/.bashrc" 2>/dev/null; then
+                    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
                 fi
+                export PATH="$HOME/.local/bin:$PATH"
                 curl -s https://raw.githubusercontent.com/89luca89/distrobox/main/install | sh -s -- --prefix $HOME/.local
                 curl -L -o $HOME/.distroboxrc https://github.com/ChesterTsai/NLIS/raw/dev/.distroboxrc
                 curl -L -o $HOME/Downloads/podman-launcher-amd64 https://github.com/89luca89/podman-launcher/releases/latest/download/podman-launcher-amd64
@@ -161,7 +165,7 @@ installNightlight() {
     checkPackageManager
     installDependency
 
-    if [ command_exists distrobox ] && [ distrobox ls | grep -q "f44-nightlight" ]; then
+    if useDistrobox; then
         distrobox enter f44-nightlight -- wget http://update.nightlight.gg/desktop/latest/linux -O nightlight-linux
         distrobox enter f44-nightlight -- chmod +x nightlight-linux
     else
@@ -172,7 +176,7 @@ installNightlight() {
     printf "\n\n\n\n\n"
     printf "%b\n" "${YELLOW}Download Completed!${RC}"
 
-    if [ command_exists distrobox ] && [ distrobox ls | grep -q "f44-nightlight" ]; then
+    if useDistrobox; then
         printf "%b\n" "${YELLOW}currently nightlight-linux in the ${PWD} directory doesn't do anything by itself.${RC}"
         printf "%b\n" "${YELLOW}so making Nightlight show up on App Launcher is recommended on this distro.${RC}"
     else
