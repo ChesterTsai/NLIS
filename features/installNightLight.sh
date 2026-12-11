@@ -27,7 +27,7 @@ distroboxSetup() {
     fi
 
     mkdir -p $HOME/.config/containers
-    curl -L -o $HOME/.config/containers/policy.json https://github.com/ChesterTsai/NLIS/raw/dev/.config/containers/policy.json
+    curl -L -o $HOME/.config/containers/policy.json https://github.com/ChesterTsai/NLIS/raw/main/.config/containers/policy.json
 
     if ! distrobox ls | grep -q "f44-nightlight"; then
         distrobox-create --name f44-nightlight --image registry.fedoraproject.org/fedora:44 --yes
@@ -100,7 +100,7 @@ installDependency() {
                 fi
                 export PATH="$HOME/.local/bin:$PATH"
                 curl -s https://raw.githubusercontent.com/89luca89/distrobox/main/install | sh -s -- --prefix $HOME/.local
-                curl -L -o $HOME/.distroboxrc https://github.com/ChesterTsai/NLIS/raw/dev/.distroboxrc
+                curl -L -o $HOME/.distroboxrc https://github.com/ChesterTsai/NLIS/raw/main/.distroboxrc
                 curl -L -o $HOME/Downloads/podman-launcher-amd64 https://github.com/89luca89/podman-launcher/releases/latest/download/podman-launcher-amd64
                 mv $HOME/Downloads/podman-launcher-amd64 $HOME/.local/bin/podman
                 chmod +x $HOME/.local/bin/podman
